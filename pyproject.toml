@@ -6,33 +6,34 @@ build-backend = "setuptools.build_meta"
 name = "robo_manip_baselines"
 description = "Software that integrates various imitation learning methods and benchmark task environments to provide baselines for robot manipulation"
 readme = "README.md"
+requires-python = ">= 3.11" # Adjusted to match Pixi environments
+
 authors = [
   {name = "Masaki Murooka", email = "m-murooka@aist.go.jp"},
   {name = "Tomohiro Motoda", email = "tomohiro.motoda@aist.go.jp"},
   {name = "Ryoichi Nakajo", email = "ryoichi-nakajo@aist.go.jp"},
 ]
+
 maintainers = [
   {name = "Masaki Murooka", email = "m-murooka@aist.go.jp"},
 ]
-requires-python = ">= 3.8"
+
 dependencies = [
   "ipdb",
   "ipython",
   "psutil",
   "pyyaml",
   "tqdm",
-  "dataclasses",
   "numpy",
   "h5py",
   "scipy>=1.7.0",
   "matplotlib>=3.3.4",
   "opencv-python",
-  "ffmpeg-python",
+  "ffmpeg-python>=0.2.0,<0.3", 
   "imageio>=2.14.1",
   "videoio==0.3.0",
   "gymnasium==1.0.0",
   "mujoco==3.1.6",
-  "pin",
   "pyspacemouse==1.1.4",
   "torch==2.10.0",
   "torchvision==0.25.0",
@@ -40,6 +41,7 @@ dependencies = [
   "tensorboard",
   "pynput>=1.8.1",
 ]
+
 dynamic = ["version"]
 
 [project.optional-dependencies]
@@ -47,18 +49,21 @@ sarnn = [
   "scikit-learn>=1.3.0",
   "torchinfo",
   "gdown",
+  "eipl @ git+https://github.com/ogata-lab/eipl.git"
 ]
+
 act = [
   "packaging",
   "pyquaternion",
 ]
+
 mt-act = [
   "packaging",
   "pyquaternion",
-  "lru_cache",
   "click",
   "sentence-transformers",
 ]
+
 diffusion-policy = [
   "cffi",
   "zarr>=2.12.0",
@@ -70,24 +75,31 @@ diffusion-policy = [
   "robomimic==0.2.0",
   "huggingface_hub==0.21.4",
 ]
+
 diffusion-policy-3d = [
-  "zarr==2.12.0",
+  "zarr>=2.12.0",
+  "numcodecs",
   "omegaconf",
   "hydra-core==1.2.0",
   "dill==0.3.5.1",
   "einops==0.4.1",
   "diffusers==0.11.1",
-  "open3d",
+  "huggingface_hub==0.21.4",
+  "termcolor",
 ]
+
 flow-policy = [
-  "zarr==2.12.0",
+  "zarr>=2.12.0",
   "omegaconf",
+  "numcodecs",
   "hydra-core==1.2.0",
   "dill==0.3.5.1",
   "einops==0.4.1",
   "diffusers==0.11.1",
-  "open3d",
+  "huggingface_hub==0.21.4",
+  "termcolor",
 ]
+
 maniflow-policy = [
   "zarr==2.12.0",
   "omegaconf",
@@ -95,10 +107,10 @@ maniflow-policy = [
   "dill==0.3.5.1",
   "einops==0.4.1",
   "diffusers==0.11.1",
-  "open3d",
   "timm",
-  "huggingface_hub<=0.25.0"
+  "huggingface_hub<=0.25.0",
 ]
+
 tacto = [
   "pybullet",
   "omegaconf>=2.0.6",
@@ -110,16 +122,19 @@ tacto = [
   "trimesh",
   "pyopengl@git+https://github.com/mmatl/pyopengl.git@76d1261adee2d3fd99b418e75b0416bb7d2865e6",
 ]
+
 real-ur5e = [
   "ur_rtde",
   "pyrealsense2",
   "hid",
 ]
+
 real-xarm7 = [
   "xArm-Python-SDK",
   "pyrealsense2",
   "hid",
 ]
+
 benchmarks = [
   "ruamel.yaml",
   "python-pptx",
@@ -128,3 +143,88 @@ benchmarks = [
 
 [tool.setuptools.packages.find]
 include = ["robo_manip_baselines", "robo_manip_baselines.*"]
+
+# ------------------------------------------------------------------
+# Pixi
+# ------------------------------------------------------------------
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.activation.env]
+PYTHONPATH = ""
+
+[tool.pixi.system-requirements]
+cuda = "12.0"
+
+[tool.pixi.dependencies]
+python = "3.11.*"
+pinocchio = "4.*"
+ffmpeg-python = ">=0.2.0,<0.3"
+open3d = "*"
+egl-probe = "*"
+
+[tool.pixi.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true }
+
+[tool.pixi.feature.sarnn.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["sarnn"] }
+
+[tool.pixi.feature.act.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["act"] }
+
+[tool.pixi.feature.mt-act.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["mt-act"] }
+
+[tool.pixi.feature.diffusion-policy.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["diffusion-policy"] }
+
+[tool.pixi.feature.diffusion-policy-3d.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["diffusion-policy-3d"] }
+[tool.pixi.feature.diffusion-policy-3d.dependencies]
+pytorch3d = ">=0.7.5,<0.8.0"
+torchvision = "0.25.0"
+
+[tool.pixi.feature.flow-policy.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["flow-policy"] }
+
+[tool.pixi.feature.maniflow-policy.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["maniflow-policy"] }
+
+[tool.pixi.feature.tacto.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["tacto"] }
+
+[tool.pixi.feature.real-ur5e.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["real-ur5e"] }
+
+[tool.pixi.feature.real-xarm7.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["real-xarm7"] }
+
+[tool.pixi.feature.benchmarks.pypi-dependencies]
+robo_manip_baselines = { path = ".", editable = true, extras = ["benchmarks"] }
+
+## Environments
+[tool.pixi.environments]
+default = { features = [] }
+sarnn = { features = ["sarnn"] }
+act = { features = ["act"] }
+mt-act = { features = ["mt-act"] }
+diffusion-policy = { features = ["diffusion-policy"] }
+diffusion-policy-3d = { features = ["diffusion-policy-3d"] }
+flow-policy = { features = ["flow-policy"] }
+maniflow-policy = { features = ["maniflow-policy"] }
+tacto = { features = ["tacto"] }
+real-ur5e = { features = ["real-ur5e"] }
+real-xarm7 = { features = ["real-xarm7"] }
+benchmarks = { features = ["benchmarks"] }
+
+## Baselines 
+[tool.pixi.tasks.teleop]
+cmd = "python -m robo_manip_baselines.bin.Teleop"
+
+[tool.pixi.tasks.train]
+cmd = "python -m robo_manip_baselines.bin.Train"
+
+[tool.pixi.tasks.rollout]
+cmd = "python -m robo_manip_baselines.bin.Rollout"

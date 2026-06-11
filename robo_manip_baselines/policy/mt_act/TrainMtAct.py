@@ -8,6 +8,7 @@ from tqdm import tqdm
 sys.path.append(
     os.path.join(os.path.dirname(__file__), "../../../third_party/roboagent")
 )
+sys.path.append("third_party/roboagent/detr")
 import os
 
 from detr.models.detr_vae import DETRVAE

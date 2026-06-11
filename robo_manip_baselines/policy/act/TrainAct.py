@@ -5,6 +5,7 @@ import torch
 from tqdm import tqdm
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "../../../third_party/act"))
+sys.path.append("third_party/act/detr")
 from detr.models.detr_vae import DETRVAE
 from policy import ACTPolicy
 
